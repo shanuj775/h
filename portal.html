@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal | Fury Hopes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Fury Hopes</h1>
+        <p>Portal access for volunteers, NGOs, and clinics.</p>
+      </div>
+      <div class="controls">
+        <a href="index.html" class="secondary-btn nav-btn">Home</a>
+        <a href="about.html" class="secondary-btn nav-btn">About</a>
+        <a href="adopt.html" class="secondary-btn nav-btn">Adopt</a>
+        <a href="report.html" class="secondary-btn nav-btn">Report</a>
+      </div>
+    </header>
+
+    <section class="section portal-hero">
+      <div class="hero-copy">
+        <h2>Login to Your Portal</h2>
+        <p>Use your credentials to manage rescue updates, adoption records and clinic support.</p>
+      </div>
+      <div class="hero-image-card animated-card">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=900&q=80" alt="Animal care team" />
+      </div>
+    </section>
+
+    <section class="section portal-section">
+      <article class="card login-card animated-card">
+        <h2>Login</h2>
+        <form id="login-form">
+          <label for="username" id="label-username">Username</label>
+          <input type="text" id="username" placeholder="helper / ngo / clinic" required />
+          <label for="password" id="label-password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+          <button type="submit" class="primary-btn">Login</button>
+          <p id="login-message" class="confirmation hidden"></p>
+        </form>
+      </article>
+      <article class="card portal-card hidden" id="portal-card">
+        <h3 id="portal-welcome">Welcome</h3>
+        <p id="portal-role">Select your role to access rescue actions.</p>
+        <div class="portal-actions-list" id="portal-actions-list"></div>
+      </article>
+    </section>
+  </div>
+
+  <div class="chat-widget" id="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">Chat with Fury</button>
+    <div class="chat-panel hidden" id="chat-panel">
+      <div class="chat-header">
+        <span>Fury Assistant</span>
+        <button id="chat-close">×</button>
+      </div>
+      <div class="chat-conversation" id="chat-conversation"></div>
+      <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask about rescue, adoption or reporting" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

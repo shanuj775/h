@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Animal | Fury Hopes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Fury Hopes</h1>
+        <p>Report missing or injured animals quickly.</p>
+      </div>
+      <div class="controls">
+        <a href="index.html" class="secondary-btn nav-btn">Home</a>
+        <a href="about.html" class="secondary-btn nav-btn">About</a>
+        <a href="adopt.html" class="secondary-btn nav-btn">Adopt</a>
+        <a href="portal.html" class="secondary-btn nav-btn">Portal</a>
+      </div>
+    </header>
+
+    <section class="section form-hero">
+      <div class="hero-copy">
+        <h2>Tell Us What You Saw</h2>
+        <p>Share details about a missing or injured animal so our rescue network can respond fast.</p>
+      </div>
+      <div class="hero-image-card animated-card">
+        <img src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?auto=format&fit=crop&w=900&q=80" alt="Reporting an animal" />
+      </div>
+    </section>
+
+    <section class="section report-section">
+      <div class="report-card animated-card">
+        <h2>Report a Case</h2>
+        <form id="report-form">
+          <label for="animal-type" id="label-animal-type">Animal Type</label>
+          <input type="text" id="animal-type" placeholder="Dog, Cat, Bird..." required />
+          <label for="location" id="label-location">Location</label>
+          <input type="text" id="location" placeholder="City or Landmark" required />
+          <label for="description" id="label-description">Description</label>
+          <textarea id="description" rows="5" placeholder="Describe the situation"></textarea>
+          <button type="submit" class="primary-btn">Submit Report</button>
+          <p id="report-confirmation" class="confirmation hidden">Your report is submitted. Help is on the way!</p>
+        </form>
+      </div>
+      <div class="report-info">
+        <div class="card animated-card">
+          <h3>Why Report?</h3>
+          <p>Reports help our rescue teams locate injured animals, coordinate with clinics and support faster response in your area.</p>
+        </div>
+        <div class="card animated-card">
+          <h3>What to Include</h3>
+          <ul>
+            <li>Animal type and condition</li>
+            <li>Exact location or landmark</li>
+            <li>Any visible injuries or details</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="chat-widget" id="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">Chat with Fury</button>
+    <div class="chat-panel hidden" id="chat-panel">
+      <div class="chat-header">
+        <span>Fury Assistant</span>
+        <button id="chat-close">×</button>
+      </div>
+      <div class="chat-conversation" id="chat-conversation"></div>
+      <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask about rescue, adoption or reporting" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

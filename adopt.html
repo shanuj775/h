@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adoption | Fury Hopes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Fury Hopes</h1>
+        <p>Find loving homes for rescued animals.</p>
+      </div>
+      <div class="controls">
+        <a href="index.html" class="secondary-btn nav-btn">Home</a>
+        <a href="about.html" class="secondary-btn nav-btn">About</a>
+        <a href="report.html" class="secondary-btn nav-btn">Report</a>
+        <a href="portal.html" class="secondary-btn nav-btn">Portal</a>
+      </div>
+    </header>
+
+    <section class="section adoption-hero">
+      <div class="hero-copy">
+        <h2>Adopt a Friend</h2>
+        <p>Browse animals waiting for a forever home. Every adoption helps heal a life.</p>
+      </div>
+      <div class="hero-image-card animated-card">
+        <img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?auto=format&fit=crop&w=900&q=80" alt="Animal waiting for adoption" />
+      </div>
+    </section>
+
+    <section class="section section-adopt">
+      <div class="section-header">
+        <h2>Available for Adoption</h2>
+        <p>These animals are ready to be welcomed into your family.</p>
+      </div>
+      <div class="adoption-grid" id="adoption-list"></div>
+    </section>
+
+    <section class="section support-section">
+      <h2>Find Nearby Support</h2>
+      <div class="card-group" id="support-list"></div>
+    </section>
+  </div>
+
+  <div class="chat-widget" id="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">Chat with Fury</button>
+    <div class="chat-panel hidden" id="chat-panel">
+      <div class="chat-header">
+        <span>Fury Assistant</span>
+        <button id="chat-close">×</button>
+      </div>
+      <div class="chat-conversation" id="chat-conversation"></div>
+      <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask about rescue, adoption or reporting" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

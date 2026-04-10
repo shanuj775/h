@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fury Hopes | Animal Welfare Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Fury Hopes</h1>
+        <p id="brand-tagline">A bridge between clinics, NGOs and helpers for injured animals.</p>
+      </div>
+      <div class="controls">
+        <button id="language-toggle">हिंदी</button>
+        <button id="login-open" class="secondary-btn">Login Portal</button>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="adopt.html">Adopt</a>
+      <a href="report.html">Report</a>
+      <a href="portal.html">Portal</a>
+      <a href="#support">Nearest Help</a>
+    </nav>
+
+    <main>
+      <section id="hero" class="section hero-section">
+        <div class="hero-copy">
+          <h2 id="hero-title">Rescue. Track. Heal. Support.</h2>
+          <p id="hero-text">Fury Hopes connects rescue teams, clinics, and volunteers with real-time location, reports, and futuristic support tools.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-target="report">Report Missing / Hurt Animal</button>
+            <button class="secondary-btn" data-target="support">Find Help Nearby</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-card animated-card">
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=900&q=80" alt="Animal rescue team" />
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section cards-grid">
+        <h2 id="dashboard-title">Dashboard</h2>
+        <div class="card-group">
+          <article class="card">
+            <h3 id="card-1-title">Quick Actions</h3>
+            <ul>
+              <li>Report a missing or injured animal</li>
+              <li>Request doctor consult</li>
+              <li>Donate or volunteer</li>
+            </ul>
+            <button id="doctor-consult-btn" class="secondary-btn">Request Doctor Consult</button>
+          </article>
+          <article class="card">
+            <h3 id="card-2-title">Updates</h3>
+            <ul id="updates-list"></ul>
+          </article>
+          <article class="card">
+            <h3 id="card-3-title">Past Records</h3>
+            <ul id="records-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="track" class="section section-map">
+        <div class="section-header">
+          <h2 id="track-title">Live Tracking</h2>
+          <p id="track-text">Monitor rescue teams and animal support vehicles in real time.</p>
+        </div>
+        <div class="map-card">
+          <div id="map" class="map-view"></div>
+          <div class="map-details">
+            <div class="status-row">
+              <span class="status-dot online"></span>
+              <span id="track-status">Loading nearby rescue teams...</span>
+            </div>
+            <div class="status-row">
+              <span class="status-dot neutral"></span>
+              <span id="track-next">Updating every 30 seconds</span>
+            </div>
+            <button id="locate-me" class="secondary-btn">Use My Location</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="section cards-grid">
+        <h2 id="support-title">Nearest Help</h2>
+        <div class="card-group" id="support-list"></div>
+      </section>
+
+      <section id="adopt" class="section section-adopt">
+        <div class="section-header">
+          <h2 id="adopt-title">Adoption</h2>
+          <p id="adopt-text">Find animals ready for a loving forever home.</p>
+        </div>
+        <div class="adoption-grid" id="adoption-list"></div>
+      </section>
+
+      <section id="portal" class="section portal-section">
+        <div class="portal-actions">
+          <article class="card login-card">
+            <h2 id="portal-title">Login to Portal</h2>
+            <form id="login-form">
+              <label for="username" id="label-username">Username</label>
+              <input type="text" id="username" placeholder="helper / ngo / clinic" required />
+              <label for="password" id="label-password">Password</label>
+              <input type="password" id="password" placeholder="Enter password" required />
+              <button type="submit" class="primary-btn">Login</button>
+              <p id="login-message" class="confirmation hidden"></p>
+            </form>
+          </article>
+          <article class="card portal-card hidden" id="portal-card">
+            <h3 id="portal-welcome">Welcome</h3>
+            <p id="portal-role">Select your role to access rescue actions.</p>
+            <div class="portal-actions-list" id="portal-actions-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="report" class="section form-section">
+        <h2 id="report-title">Report a Case</h2>
+        <p id="report-text">Submit a missing or injured animal report to connect with rescue teams.</p>
+        <form id="report-form">
+          <label for="animal-type" id="label-animal-type">Animal Type</label>
+          <input type="text" id="animal-type" placeholder="Dog, Cat, Bird..." required />
+          <label for="location" id="label-location">Location</label>
+          <input type="text" id="location" placeholder="City or Landmark" required />
+          <label for="description" id="label-description">Description</label>
+          <textarea id="description" rows="4" placeholder="Describe the situation"></textarea>
+          <button type="submit" class="primary-btn">Send Report</button>
+          <p id="report-confirmation" class="confirmation hidden">Your report is submitted. Help is on the way!</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <div class="chat-widget" id="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">Chat with Fury</button>
+    <div class="chat-panel hidden" id="chat-panel">
+      <div class="chat-header">
+        <span>Fury Assistant</span>
+        <button id="chat-close">×</button>
+      </div>
+      <div class="chat-conversation" id="chat-conversation"></div>
+      <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask about rescue, adoption or reporting" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
